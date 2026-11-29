@@ -1,20 +1,20 @@
 {
-  "asOf": "2026-11-28T19:11+05:30",
+  "asOf": "2026-11-29T12:06+05:30",
   "metrics": {
     "vo2max": 51,
     "lthr": 166,
     "ltPaceSec": 322,
-    "cti": 70.0,
-    "ati": 59.0,
-    "loadRatio": 0.84,
-    "hrv": 25.0,
-    "hrvDate": "20261128",
-    "hrvBaseline": 74.0,
-    "restingHr": 67,
-    "last7Km": 32.1
+    "cti": 74.0,
+    "ati": 76.0,
+    "loadRatio": 1.02,
+    "hrv": 28.0,
+    "hrvDate": "20261129",
+    "hrvBaseline": 71.0,
+    "restingHr": 66,
+    "last7Km": 42.0
   },
   "weeklyKm": {
-    "2026-11-23": 26.0,
+    "2026-11-23": 42.0,
     "2026-11-16": 10.1,
     "2026-11-09": 22.1,
     "2026-11-02": 35.5,
@@ -80,6 +80,10 @@
     "w5-fri": {
       "km": 6.0,
       "avgHr": 145
+    },
+    "w5-sun": {
+      "km": 16.0,
+      "avgHr": 152
     }
   },
   "missed": [
@@ -87,6 +91,6 @@
     "w2-fri",
     "w3-sun"
   ],
-  "note": "HRV is 25 this morning against a baseline of 74, so skip today's shoulder and arms session and rest, resting HR 67 noted. Yesterday's easy 6 km at avg HR 145 was right on target. If tomorrow's HRV is still under 60, cut the long run to an easy 8 km at HR 145 max and 6:50/km or slower; if it is back over 60, run the 16 km at HR 150 max, never faster than 6:45/km.",
-  "noteDate": "2026-11-28"
+  "note": "Long run done, 16 km at 152 bpm average, which is 2 over the 150 cap, so walk the climbs next week to stay under it. HRV is 28 against a 71 baseline this morning, so rest, eat and sleep early today. If HRV is under 60 again tomorrow, skip Monday's gym and we will reassess Tuesday's quality run.",
+  "noteDate": "2026-11-29"
 }
