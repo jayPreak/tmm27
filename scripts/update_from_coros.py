@@ -18,6 +18,8 @@ from coros_mcp import coros_api
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PLAN = os.path.join(ROOT, "plans", "jayesh-345.json")
 OUT = os.path.join(ROOT, "plans", "jayesh-snapshot.json")
+# Workouts run on a different day than planned: {"w6-tue": "2026-12-02"} credits that day's run.
+MOVED = os.path.join(ROOT, "plans", "jayesh-moved.json")
 RUN_SPORTS = {100, 101, 102, 103}  # road, indoor, trail, track
 DONE_SHARE = 0.5  # a planned run counts as done if at least half its distance was run that day
 
@@ -91,6 +93,10 @@ async def main():
         return round(r["hrSum"] / r["sec"]) if r["sec"] else None
 
     # Match plan workouts to what was actually run that day.
+    moved = {}
+    if os.path.exists(MOVED):
+        with open(MOVED, encoding="utf-8") as f:
+            moved = json.load(f)
     completed, missed = {}, []
     for w in plan["weeks"]:
         for d in w["days"]:
@@ -100,7 +106,7 @@ async def main():
             for x in d["workouts"]:
                 if x["sport"] != "run" or x.get("type") == "race":
                     continue
-                actual = runs.get(d["date"])
+                actual = runs.get(moved.get(x["id"], d["date"]))
                 planned_km = (x.get("distanceMeters") or 0) / 1000
                 if actual and actual["km"] >= DONE_SHARE * planned_km:
                     completed[x["id"]] = {"km": round(actual["km"], 1), "avgHr": avg_hr(actual)}

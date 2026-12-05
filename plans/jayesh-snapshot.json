@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-05T13:07+05:30",
+ "asOf": "2026-12-05T13:09+05:30",
  "metrics": {
   "vo2max": 51,
   "lthr": 166,
@@ -86,24 +86,27 @@
    "km": 16.0,
    "avgHr": 152
   },
-  "w6-wed": {
+  "w6-tue": {
    "km": 9.0,
    "avgHr": 154
   },
-  "w6-thu": {
-   "km": 7.0,
-   "avgHr": 131
+  "w6-wed": {
+   "km": 5.2,
+   "avgHr": 117
   },
-  "w6-fri": {
+  "w6-thu": {
    "km": 10.0,
    "avgHr": 159
+  },
+  "w6-fri": {
+   "km": 7.0,
+   "avgHr": 131
   }
  },
  "missed": [
   "w2-tue",
   "w2-fri",
-  "w3-sun",
-  "w6-tue"
+  "w3-sun"
  ],
  "note": "Week 6 so far: 4 of 4 runs, 31.2 km, but only 1 of 5 intervals hit 4:45-4:55 and the MP 6k ran at 162-166 bpm against 150-158. Gym was 1 of 3 required sessions. HRV is back to 81, so you are cleared for tomorrow's 24k: HR cap 150, never faster than 6:45, first gel at 40 min, then every 30-35 min. If HRV is under 60 or resting HR is 54 or higher tomorrow, say so before you leave. Today is shoulders and arms only, 45 min, done by early afternoon.",
  "noteDate": "2026-12-05"
