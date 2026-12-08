@@ -1,113 +1,122 @@
 {
- "asOf": "2026-12-05T13:09+05:30",
- "metrics": {
-  "vo2max": 51,
-  "lthr": 166,
-  "ltPaceSec": 320,
-  "cti": 79.0,
-  "ati": 85.0,
-  "loadRatio": 1.07,
-  "hrv": 81.0,
-  "hrvDate": "20261204",
-  "hrvBaseline": 63.0,
-  "restingHr": 52,
-  "last7Km": 47.2
- },
- "weeklyKm": {
-  "2026-11-30": 31.2,
-  "2026-11-23": 42.0,
-  "2026-11-16": 10.1,
-  "2026-11-09": 22.1,
-  "2026-11-02": 35.5,
-  "2026-10-26": 33.7
- },
- "completed": {
-  "w1-tue": {
-   "km": 6.6,
-   "avgHr": 148
+  "asOf": "2026-12-08T10:02+05:30",
+  "metrics": {
+    "vo2max": 51,
+    "lthr": 166,
+    "ltPaceSec": 319,
+    "cti": 88.0,
+    "ati": 119.0,
+    "loadRatio": 1.35,
+    "hrv": 85.0,
+    "hrvDate": "20261208",
+    "hrvBaseline": 63.0,
+    "restingHr": 51,
+    "last7Km": 60.1
   },
-  "w1-wed": {
-   "km": 6.1,
-   "avgHr": 147
+  "weeklyKm": {
+    "2026-12-07": 10.1,
+    "2026-11-30": 55.2,
+    "2026-11-23": 42.0,
+    "2026-11-16": 10.1,
+    "2026-11-09": 22.1,
+    "2026-11-02": 35.5,
+    "2026-10-26": 33.7
   },
-  "w1-fri": {
-   "km": 7.0,
-   "avgHr": 161
+  "completed": {
+    "w1-tue": {
+      "km": 6.6,
+      "avgHr": 148
+    },
+    "w1-wed": {
+      "km": 6.1,
+      "avgHr": 147
+    },
+    "w1-fri": {
+      "km": 7.0,
+      "avgHr": 161
+    },
+    "w1-sun": {
+      "km": 14.0,
+      "avgHr": 154
+    },
+    "w2-wed": {
+      "km": 8.7,
+      "avgHr": 142
+    },
+    "w2-sun": {
+      "km": 18.0,
+      "avgHr": 161
+    },
+    "w3-tue": {
+      "km": 7.0,
+      "avgHr": 162
+    },
+    "w3-thu": {
+      "km": 7.0,
+      "avgHr": 149
+    },
+    "w3-fri": {
+      "km": 8.1,
+      "avgHr": 148
+    },
+    "w4-sat": {
+      "km": 4.0,
+      "avgHr": 123
+    },
+    "w4-sun": {
+      "km": 6.1,
+      "avgHr": 145
+    },
+    "w5-tue": {
+      "km": 7.0,
+      "avgHr": 156
+    },
+    "w5-wed": {
+      "km": 4.0,
+      "avgHr": 120
+    },
+    "w5-thu": {
+      "km": 9.0,
+      "avgHr": 152
+    },
+    "w5-fri": {
+      "km": 6.0,
+      "avgHr": 145
+    },
+    "w5-sun": {
+      "km": 16.0,
+      "avgHr": 152
+    },
+    "w6-tue": {
+      "km": 9.0,
+      "avgHr": 154
+    },
+    "w6-wed": {
+      "km": 5.2,
+      "avgHr": 117
+    },
+    "w6-thu": {
+      "km": 10.0,
+      "avgHr": 159
+    },
+    "w6-fri": {
+      "km": 7.0,
+      "avgHr": 131
+    },
+    "w6-sun": {
+      "km": 24.0,
+      "avgHr": 148
+    },
+    "w7-tue": {
+      "km": 10.1,
+      "avgHr": 153
+    }
   },
-  "w1-sun": {
-   "km": 14.0,
-   "avgHr": 154
-  },
-  "w2-wed": {
-   "km": 8.7,
-   "avgHr": 142
-  },
-  "w2-sun": {
-   "km": 18.0,
-   "avgHr": 161
-  },
-  "w3-tue": {
-   "km": 7.0,
-   "avgHr": 162
-  },
-  "w3-thu": {
-   "km": 7.0,
-   "avgHr": 149
-  },
-  "w3-fri": {
-   "km": 8.1,
-   "avgHr": 148
-  },
-  "w4-sat": {
-   "km": 4.0,
-   "avgHr": 123
-  },
-  "w4-sun": {
-   "km": 6.1,
-   "avgHr": 145
-  },
-  "w5-tue": {
-   "km": 7.0,
-   "avgHr": 156
-  },
-  "w5-wed": {
-   "km": 4.0,
-   "avgHr": 120
-  },
-  "w5-thu": {
-   "km": 9.0,
-   "avgHr": 152
-  },
-  "w5-fri": {
-   "km": 6.0,
-   "avgHr": 145
-  },
-  "w5-sun": {
-   "km": 16.0,
-   "avgHr": 152
-  },
-  "w6-tue": {
-   "km": 9.0,
-   "avgHr": 154
-  },
-  "w6-wed": {
-   "km": 5.2,
-   "avgHr": 117
-  },
-  "w6-thu": {
-   "km": 10.0,
-   "avgHr": 159
-  },
-  "w6-fri": {
-   "km": 7.0,
-   "avgHr": 131
-  }
- },
- "missed": [
-  "w2-tue",
-  "w2-fri",
-  "w3-sun"
- ],
- "note": "Week 6 so far: 4 of 4 runs, 31.2 km, but only 1 of 5 intervals hit 4:45-4:55 and the MP 6k ran at 162-166 bpm against 150-158. Gym was 1 of 3 required sessions. HRV is back to 81, so you are cleared for tomorrow's 24k: HR cap 150, never faster than 6:45, first gel at 40 min, then every 30-35 min. If HRV is under 60 or resting HR is 54 or higher tomorrow, say so before you leave. Today is shoulders and arms only, 45 min, done by early afternoon.",
- "noteDate": "2026-12-05"
+  "missed": [
+    "w2-tue",
+    "w2-fri",
+    "w3-sun"
+  ],
+  "note": "Week 7 Tuesday threshold: all 4 reps on pace. 5:16, 5:13, 5:04, 5:15 against 5:05-5:15, HR 164, 158, 158, 153. Rep 1 peaked at 178 bpm, over the 175 ceiling, and rep 3 was 1 s/km too fast: start the first rep calmer. Warm-up HR averaged 153 against the 150 cap. Cool-down was 1.3 km, not 2 km, so the run was 10.1 km against 11.3. Sunday's 24k was within the rules: 148 bpm average against the 150 cap, 7:39/km, no pace violation. Monday's gym ran 63 min against the 60 cap. Load ratio is 1.35. Above 1.5 means cut load, so Wednesday is a true easy 6k: HR cap 150, never faster than 6:45, and gym is bench and push only. Legs tonight, once, as written, in the plan's 35-40 min. HRV 85, resting HR 46: green. If HRV is under 60 or resting HR is 54 or higher tomorrow, say so before you run Thursday's progression.",
+  "noteDate": "2026-12-08"
 }
