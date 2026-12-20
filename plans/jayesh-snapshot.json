@@ -1,130 +1,159 @@
 {
-  "asOf": "2026-12-10T10:06+05:30",
-  "metrics": {
-    "vo2max": 51,
-    "lthr": 166,
-    "ltPaceSec": 319,
-    "cti": 89.0,
-    "ati": 117.0,
-    "loadRatio": 1.31,
-    "hrv": 77.0,
-    "hrvDate": "20261210",
-    "hrvBaseline": 65.0,
-    "restingHr": 52,
-    "last7Km": 62.8
+ "asOf": "2026-12-20T12:02+05:30",
+ "metrics": {
+  "vo2max": 51,
+  "lthr": 166,
+  "ltPaceSec": 316,
+  "cti": 98.0,
+  "ati": 147.0,
+  "loadRatio": 1.5,
+  "hrv": 70.0,
+  "hrvDate": "20261220",
+  "hrvBaseline": 68.0,
+  "restingHr": 52,
+  "last7Km": 61.2
+ },
+ "weeklyKm": {
+  "2026-12-14": 61.2,
+  "2026-12-07": 62.9,
+  "2026-11-30": 55.2,
+  "2026-11-23": 42.0,
+  "2026-11-16": 10.1,
+  "2026-11-09": 22.1,
+  "2026-11-02": 35.5,
+  "2026-10-26": 33.7
+ },
+ "completed": {
+  "w1-tue": {
+   "km": 6.6,
+   "avgHr": 148
   },
-  "weeklyKm": {
-    "2026-12-07": 28.8,
-    "2026-11-30": 55.2,
-    "2026-11-23": 42.0,
-    "2026-11-16": 10.1,
-    "2026-11-09": 22.1,
-    "2026-11-02": 35.5,
-    "2026-10-26": 33.7
+  "w1-wed": {
+   "km": 6.1,
+   "avgHr": 147
   },
-  "completed": {
-    "w1-tue": {
-      "km": 6.6,
-      "avgHr": 148
-    },
-    "w1-wed": {
-      "km": 6.1,
-      "avgHr": 147
-    },
-    "w1-fri": {
-      "km": 7.0,
-      "avgHr": 161
-    },
-    "w1-sun": {
-      "km": 14.0,
-      "avgHr": 154
-    },
-    "w2-wed": {
-      "km": 8.7,
-      "avgHr": 142
-    },
-    "w2-sun": {
-      "km": 18.0,
-      "avgHr": 161
-    },
-    "w3-tue": {
-      "km": 7.0,
-      "avgHr": 162
-    },
-    "w3-thu": {
-      "km": 7.0,
-      "avgHr": 149
-    },
-    "w3-fri": {
-      "km": 8.1,
-      "avgHr": 148
-    },
-    "w4-sat": {
-      "km": 4.0,
-      "avgHr": 123
-    },
-    "w4-sun": {
-      "km": 6.1,
-      "avgHr": 145
-    },
-    "w5-tue": {
-      "km": 7.0,
-      "avgHr": 156
-    },
-    "w5-wed": {
-      "km": 4.0,
-      "avgHr": 120
-    },
-    "w5-thu": {
-      "km": 9.0,
-      "avgHr": 152
-    },
-    "w5-fri": {
-      "km": 6.0,
-      "avgHr": 145
-    },
-    "w5-sun": {
-      "km": 16.0,
-      "avgHr": 152
-    },
-    "w6-tue": {
-      "km": 9.0,
-      "avgHr": 154
-    },
-    "w6-wed": {
-      "km": 5.2,
-      "avgHr": 117
-    },
-    "w6-thu": {
-      "km": 10.0,
-      "avgHr": 159
-    },
-    "w6-fri": {
-      "km": 7.0,
-      "avgHr": 131
-    },
-    "w6-sun": {
-      "km": 24.0,
-      "avgHr": 148
-    },
-    "w7-tue": {
-      "km": 10.1,
-      "avgHr": 153
-    },
-    "w7-wed": {
-      "km": 8.7,
-      "avgHr": 119
-    },
-    "w7-thu": {
-      "km": 10.0,
-      "avgHr": 153
-    }
+  "w1-fri": {
+   "km": 7.0,
+   "avgHr": 161
   },
-  "missed": [
-    "w2-tue",
-    "w2-fri",
-    "w3-sun"
-  ],
-  "note": "Thursday progression 10k: distances and order correct, effort over the caps. 2 km steady ran 5:57/km (target 5:45-5:55) at 163 bpm (cap 155), peak 190. Both km were slower than the band and 8 bpm over the cap. 3 km at MP averaged 5:19 at 165 bpm (cap 162). Splits 5:25, 5:19, 5:13: the last km was 5 s/km faster than the 5:18 floor, and HR climbed 161, 167, 168. MP HR over the cap for the second week running. 5:19 pace is costing LTHR (166) for only 3 km, which does not support 3:45 over 42 km. The 15 Dec test decides it. Wednesday's easy run was 8.7 km against 6 km, at 22:14 after gym. Resting HR was 56 on Wednesday and 54 today: at your own stop line. Load ratio 1.31 (ATI 117, CTI 89). Friday is a true easy 6k, HR cap 150, never faster than 6:45, strides short and relaxed. Sunday's 28k stays only if Saturday's resting HR is under 54 and HRV is over 60.",
-  "noteDate": "2026-12-10"
+  "w1-sun": {
+   "km": 14.0,
+   "avgHr": 154
+  },
+  "w2-wed": {
+   "km": 8.7,
+   "avgHr": 142
+  },
+  "w2-sun": {
+   "km": 18.0,
+   "avgHr": 161
+  },
+  "w3-tue": {
+   "km": 7.0,
+   "avgHr": 162
+  },
+  "w3-thu": {
+   "km": 7.0,
+   "avgHr": 149
+  },
+  "w3-fri": {
+   "km": 8.1,
+   "avgHr": 148
+  },
+  "w4-sat": {
+   "km": 4.0,
+   "avgHr": 123
+  },
+  "w4-sun": {
+   "km": 6.1,
+   "avgHr": 145
+  },
+  "w5-tue": {
+   "km": 7.0,
+   "avgHr": 156
+  },
+  "w5-wed": {
+   "km": 4.0,
+   "avgHr": 120
+  },
+  "w5-thu": {
+   "km": 9.0,
+   "avgHr": 152
+  },
+  "w5-fri": {
+   "km": 6.0,
+   "avgHr": 145
+  },
+  "w5-sun": {
+   "km": 16.0,
+   "avgHr": 152
+  },
+  "w6-tue": {
+   "km": 9.0,
+   "avgHr": 154
+  },
+  "w6-wed": {
+   "km": 5.2,
+   "avgHr": 117
+  },
+  "w6-thu": {
+   "km": 10.0,
+   "avgHr": 159
+  },
+  "w6-fri": {
+   "km": 7.0,
+   "avgHr": 131
+  },
+  "w6-sun": {
+   "km": 24.0,
+   "avgHr": 148
+  },
+  "w7-tue": {
+   "km": 10.1,
+   "avgHr": 153
+  },
+  "w7-wed": {
+   "km": 8.7,
+   "avgHr": 119
+  },
+  "w7-thu": {
+   "km": 10.0,
+   "avgHr": 153
+  },
+  "w7-fri": {
+   "km": 6.1,
+   "avgHr": 147
+  },
+  "w7-sun": {
+   "km": 28.0,
+   "avgHr": 159
+  },
+  "w8-tue": {
+   "km": 9.1,
+   "avgHr": 152
+  },
+  "w8-wed": {
+   "km": 6.1,
+   "avgHr": 143
+  },
+  "w8-thu": {
+   "km": 8.0,
+   "avgHr": 152
+  },
+  "w8-fri": {
+   "km": 6.0,
+   "avgHr": 141
+  },
+  "w8-sun": {
+   "km": 32.0,
+   "avgHr": 154
+  }
+ },
+ "missed": [
+  "w2-tue",
+  "w2-fri",
+  "w3-sun"
+ ],
+ "note": "32k done: 32.0 km, 5 of 5 runs credited for week 8 (61.2 km vs 61.0 planned). Deviations: the first 15 km easy ran 6:33/km at 154 bpm, against a 6:45 floor and 150 cap, and the 10k at marathon pace averaged 5:30 against 5:18-5:26 at HR 164, so 3:45 is not shown yet; 3:50-3:55 is what this run supports. Load ratio is 1.5, the top of the safe range. Monday is upper-body strength only. Tuesday is the easy 6 km, HR cap 150, never faster than 6:45, and skip the legs gym if the legs are heavy.",
+ "noteDate": "2026-12-20"
 }
