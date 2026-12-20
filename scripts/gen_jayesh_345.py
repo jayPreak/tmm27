@@ -24,12 +24,12 @@ def easy(id,km,strides=False,note="",opt=False):
     if note: h+="\n"+note
     return wo(id,("Optional easy" if opt else "Easy")+f" {km}k"+(" + strides" if strides else ""),km,mins,"Zone 2",h,"Aerobic volume. Conversational.","endurance" if not strides else "endurance")
 LONG_W3="Long-run rule (wk 3 only, until 17 Nov test): HR avg 150-156, hard ceiling 160 on hills/late. Pace 6:30-6:50/km, NEVER faster than 6:30. First 3 km HR <=150 as warm-up, then settle into the band. HR past 160 = slow down"
-def long(id,km,mp_km=0,note="",rule=None):
+def long(id,km,mp_km=0,note="",rule=None,cd=2):
     EASY_RULE=rule or globals()["EASY_RULE"]
     e_km=km-mp_km
     mins=e_km*385/60+mp_km*322/60
     h=f"{km} km total. "
-    if mp_km: h+=f"First {e_km-2 if mp_km else e_km} km easy ({EASY_RULE}) → {mp_km} km @ MP {pr(MP)} (by pace) → 2 km easy"
+    if mp_km: h+=f"First {e_km-cd} km easy ({EASY_RULE}) → {mp_km} km @ MP {pr(MP)} (by pace) → {cd} km easy"
     else: h+="Easy. "+EASY_RULE
     if km>=18: h+="\nFuel: gel/~30g carbs every 30-35 min from 40 min in + 400-600 ml fluid/h w/ electrolytes (rehearse race-day fuel)"
     if note: h+="\n"+note
@@ -54,12 +54,12 @@ def ints(id,reps,dist,rec):
     mins=4*385/60+reps*dist*290/60+reps*rec/60
     return q(id,f"Intervals {reps}x{int(dist*1000)}m",km,mins,"Zone 5b",
       f"2 km easy WU + 4 strides\n{reps}x{int(dist*1000)} m @ {pr(I)} (HR {HR_I} by end of rep), {rec//60} min easy jog between\n2 km easy CD","vo2max")
-def mp(id,mpkm,blocks=1,float_km=0):
+def mp(id,mpkm,blocks=1,float_km=0,note=""):
     km=4+mpkm+float_km*(blocks-1)
     mins=4*385/60+mpkm*322/60+float_km*(blocks-1)*370/60
     b=f"{mpkm} km @ MP" if blocks==1 else f"{blocks}x{mpkm//blocks} km @ MP w/ {float_km} km easy float between"
     return q(id,f"Marathon pace {mpkm}k",km,mins,"MP (Z3)",
-      f"2 km easy WU\n{b} — {pr(MP)}, HR {HR_MP}. Smooth, not forced; practise drinking on the move\n2 km easy CD","tempo")
+      f"2 km easy WU\n{b} — {pr(MP)}, HR {HR_MP}. Smooth, not forced; practise drinking on the move\n2 km easy CD"+("\n"+note if note else ""),"tempo")
 def prog(id,e_km,s_km,m_km):
     km=e_km+s_km+m_km+1
     mins=(e_km+1)*385/60+s_km*350/60+m_km*322/60
@@ -124,23 +124,21 @@ W4(6,"Build","VO2 intervals + marathon pace. Long run 24k",False,{
 W4(7,"Build","Longer threshold + progression. Long run 28k",False,{
  1:[thr_km("w7-tue",4,1.6,90)],2:[easy("w7-wed",6)],3:[prog("w7-thu",4,2,3)],4:[easy("w7-fri",6,True)],
  6:[long("w7-sun",28,4,"Full race kit and breakfast rehearsal (wake 3:30, run 5:15). Last 4 km before the cool-down at MP.")]})
-W4(8,"Peak","Biggest week, before the trip. 32k with 10k at marathon pace",False,{
+W4(8,"Peak","Biggest week. 32k with 10k at marathon pace",False,{
  1:[tt("w8-tue","Retest. No stops: pick a flat loop with no traffic lights. Last 20 min avg pace sets marathon pace: 5:15 or faster = MP 5:18-5:26 (3:45 on), about 5:30 = MP 5:30-5:35 (3:50-3:55).")],2:[easy("w8-wed",6)],3:[easy("w8-thu",8)],4:[easy("w8-fri",6,True)],
  5:[rest("w8-sat","Shoulder press + arms, light, 45 min max, done by early afternoon. Long run tomorrow.")],
  6:[long("w8-sun",32,10,"The key run of the block. Start 5:15 am. MP block at 5:18-5:26, not faster. Gel every 30 min. Last year's 30k runs were run without a pace plan; this one has one, so follow it.")]})
-W4(9,"Peak","Recover from the 32k, one MP session, 24k on Saturday before the trip",False,{
- 1:[easy("w9-tue",6,False,"Recovery from Sunday's 32k. No quality before Thursday.")],2:[easy("w9-wed",6)],3:[mp("w9-thu",8)],4:[easy("w9-fri",5,True)],
- 5:[long("w9-sat",24,0,"Sat 26 Dec, before you leave. Easy by the cap the whole way.")],
- 6:[rest("w9-sun","Trip starts. Travel day.",TRIP)]})
-W4(10,"Peak","Trip (27 Dec to 3 Jan): key sessions only, no gym. Intervals Tue, MP Thu, 24k race rehearsal Sun 3 Jan",False,{
- 0:[rest("w10-mon","Trip. No run, no gym.",TRIP)],
- 1:[ints("w10-tue",6,1.0,120)],
- 2:[rest("w10-wed","Trip. No run, no gym.",TRIP)],
- 3:[mp("w10-thu",8)],
- 4:[rest("w10-fri","Trip. No run, no gym.",TRIP)],
- 5:[rest("w10-sat","Trip. No run, no gym. Long run tomorrow.",TRIP)],
- 6:[long("w10-sun",24,10,"Sun 3 Jan, or Mon 4 Jan if you travel on the 3rd. Final race rehearsal, exact race fuel and kit. Nothing longer after this. If you get home late on the 4th, cut to 20k but keep the 10k MP.")]})
-W4(11,"Taper","Back from the trip. Volume down, intensity stays. One light leg session Tue",False,{
+W4(9,"Peak","Recover from the 32k, one MP session, 24k easy on Sunday",False,{
+ 1:[easy("w9-tue",6,False,"Recovery from Sunday's 32k. No quality before Thursday.")],2:[easy("w9-wed",6)],
+ 3:[mp("w9-thu",8,1,0,"Decides the pace for the rest of the block. Run it on fresh legs after three properly easy days. HR 150-158 at 5:18-5:26 = 3:45 stays. HR 162+ or cannot hold 5:26 = marathon pace resets to 5:30-5:35 for weeks 10-12.")],
+ 4:[easy("w9-fri",5,True)],
+ 6:[long("w9-sun",24,0,"Sun 27 Dec. Easy by the cap the whole way. No marathon-pace work in this one.")]})
+W4(10,"Peak","Peak week. Intervals Tue, 10k MP Thu, 24k with 15k MP on Sun 3 Jan (final rehearsal)",False,{
+ 1:[ints("w10-tue",6,1.0,120)],2:[easy("w10-wed",6)],
+ 3:[mp("w10-thu",10,1,0,"If this goes badly (HR 162+ or cannot hold the pace), cut Sunday's 15k MP back to 10k.")],
+ 4:[easy("w10-fri",5,True)],
+ 6:[long("w10-sun",24,15,"Sun 3 Jan. Final race rehearsal: exact race fuel and kit. 15k MP only if Thu 24 Dec and Thu 31 Dec held HR 150-158. Otherwise 10k at the reset pace. Nothing longer after this.",None,5)]})
+W4(11,"Taper","Taper. Volume down, intensity stays. One light leg session Tue",False,{
  0:[rest("w11-mon","Upper pull + core, light. No legs. Rest if you ran the long run today.")],
  1:[thr_km("w11-tue",3,2,120)],2:[easy("w11-wed",6)],3:[mp("w11-thu",8)],4:[easy("w11-fri",5,True)],
  6:[long("w11-sun",16,5)]})
@@ -169,6 +167,7 @@ GYM={5:{1:legs()+". Start light this week, RPE 6",2:BENCH,4:FRI_LIGHT},
      7:{1:legs(),2:BENCH,4:FRI_LIGHT},
      8:{1:legs("RPE 6"),2:BENCH,4:FRI_NONE},
      9:{1:legs("RPE 6"),2:BENCH,4:FRI_NONE,5:"Gym: none today."},
+     10:{1:legs("RPE 6"),2:BENCH,4:FRI_NONE},
      11:{1:legs("RPE 5-6"),2:BENCH,4:FRI_NONE},
      12:{1:"Gym: no lower-body lifting this week.",2:"Gym: upper body light, or skip."}}
 for n,g in GYM.items():
@@ -207,7 +206,7 @@ plan={"version":"1.0","meta":{"id":"tmm-2027","athlete":"Jayesh","event":"Tata M
                {"sport":"strength","evidence":"4-5 lifting sessions/wk consistently"}],
   "limiters":[{"sport":"run","evidence":"Last 3 wks only 12-16 km/wk; LT pace 5:18/km is slower than sub-3:30 MP (4:58)"}],
   "constraints":["5 runs/wk from wk 4: Tue quality, Wed easy, Thu MP or progression (alternating), Fri easy + strides, Sun long","Gym from wk 5: Mon upper pull + core, Tue legs after the quality run (the only lower-body session; no barbell squats or deadlifts until after the race: split squats/step-ups, single-leg RDL, heavy calf raises, Nordics/hamstring curls, RPE 7), Wed bench/push, Fri optional light single-leg work, Sat shoulders + arms. Legs drop to 2 light sets in wk 8, 9 and 11; none in race week","Gym limits: 4 sessions a week, 60 min max each; Saturday 45 min upper body, done by early afternoon; no gym on a morning with HRV under 60 or resting HR 7+ above normal","Long runs capped at 28 km / about 3 hours: 8-week average was 25 km/wk, and every long run so far was run 7-16 bpm over the cap","Plan only changes on red flags: HRV <60 two mornings running, RHR 7+ above baseline, pain, illness",
-    "Illness 14-16 Nov (fever): wk 3 long run missed, wk 4 rest + easy return","Trip 27 Dec - 3 Jan: key sessions only, no gym (Tue intervals, Thu MP, Sun 3 Jan 24k w/ 10k MP). Long runs: 24k (6 Dec), 28k w/ 4k MP (13 Dec), 32k w/ 10k MP (20 Dec), 24k (Sat 26 Dec), 24k w/ 10k MP (3 Jan)","Pool access ending — no swim","Gurgaon heat/pollution: HR caps over pace","COROS LTHR 166 is stale (held 175 on 10 Nov). 24 Nov 30-min test (moved from 17 Nov, illness) sets real LTHR + LT pace; easy runs then pace band + HR ceiling","Non-negotiable: easy = easy, no unplanned runs, no skipped key sessions, run your session not your partner's, gels on every long run 18k+, pain = stop","Goal revised: sub-3:30 → 3:45 (stretch 3:40)"]},
+    "Illness 14-16 Nov (fever): wk 3 long run missed, wk 4 rest + easy return","No trip, training in Gurgaon. Long runs: 24k (6 Dec), 28k w/ 4k MP (13 Dec), 32k w/ 10k MP (20 Dec), 24k easy (27 Dec), 24k w/ 15k MP (3 Jan)","Pool access ending — no swim","Gurgaon heat/pollution: HR caps over pace","COROS LTHR 166 is stale (held 175 on 10 Nov). 24 Nov 30-min test (moved from 17 Nov, illness) sets real LTHR + LT pace; easy runs then pace band + HR ceiling","Non-negotiable: easy = easy, no unplanned runs, no skipped key sessions, run your session not your partner's, gels on every long run 18k+, pain = stop","Goal revised: sub-3:30 → 3:45 (stretch 3:40)"]},
  "zones":{"run":{"hr":{"lthr":L,"zones":[{"zone":z,"name":nm,"percentLow":lo,"percentHigh":hi,
    "hrLow":round(L*lo/100),"hrHigh":round(L*hi/100)} for z,nm,lo,hi in zones]},
    "pace":{"thresholdPace":"5:18/km","easy":"interim: HR ≤150, never faster than 6:40/km; reset by 24 Nov test (pace band + HR cap 88% new LTHR)","marathon":pr(MP),"threshold":pr(T),"interval":pr(I)}}},
@@ -218,7 +217,7 @@ plan={"version":"1.0","meta":{"id":"tmm-2027","athlete":"Jayesh","event":"Tata M
    "keyWorkouts":["Progression 7k","Easy return runs"],"physiologicalGoals":["Raise LT pace","Aerobic base"]},
   {"name":"Build","startWeek":5,"endWeek":7,"focus":"LT test, then marathon-specific: MP volume, intervals, long-run fuelling","weeklyHoursRange":{"low":4.5,"high":6.5},
    "keyWorkouts":["30-min LT test 24 Nov","MP 6k","Long 16-24k"],"physiologicalGoals":["MP economy","Glycogen sparing","Gut training"]},
-  {"name":"Peak","startWeek":8,"endWeek":10,"focus":"Highest volume + race simulation before the trip, then trip down week","weeklyHoursRange":{"low":3.5,"high":7},
+  {"name":"Peak","startWeek":8,"endWeek":10,"focus":"Highest volume + race simulation, then taper","weeklyHoursRange":{"low":3.5,"high":7},
    "keyWorkouts":["32k w/ 10k MP (20 Dec)","MP 8k","24k w/ 10k MP (3 Jan)"],"physiologicalGoals":["Fatigue resistance at MP"]},
   {"name":"Taper","startWeek":11,"endWeek":12,"focus":"Shed fatigue, keep sharpness","weeklyHoursRange":{"low":3,"high":5},
    "keyWorkouts":["MP 8k","MP sharpener"],"physiologicalGoals":["Supercompensation"]}],
